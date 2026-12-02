@@ -2,9 +2,9 @@
 @using MediHub.Web.Extensions
 @{
     var autenticado = User.Identity.IsAuthenticated;
-    var esAdministrador = User.IsInRole(Roles.Administrador);
-    var esComprador = User.IsInRole(Roles.Comprador);
-    var esProveedor = User.IsInRole(Roles.Proveedor);
+    var esAdministrador = User.IsInRole(MediHub.Domain.Constants.Roles.Administrador);
+    var esComprador = User.IsInRole(MediHub.Domain.Constants.Roles.Comprador);
+    var esProveedor = User.IsInRole(MediHub.Domain.Constants.Roles.Proveedor);
 }
 <!DOCTYPE html>
 <html lang="es">

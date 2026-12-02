@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using MediHub.Domain.Enums;
 
 namespace MediHub.Application.DTOs
@@ -13,6 +14,10 @@ namespace MediHub.Application.DTOs
         public bool Estado { get; set; }
         public int CantidadDeOfertas { get; set; }
         public int OfertasPendientes { get; set; }
+        public string RutaTerminos { get; set; }
+        public bool TienePdf { get; set; }
+        public bool PuedeEditar { get; set; }
+        public IList<ItemLicitacionDto> Items { get; set; } = new List<ItemLicitacionDto>();
 
         // Ciclo de vida. Las acciones disponibles las decide el estado actual (patrón State).
         public EstadoLicitacion EstadoDelProceso { get; set; }

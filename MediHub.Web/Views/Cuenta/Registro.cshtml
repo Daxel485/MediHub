@@ -4,8 +4,8 @@
     ViewBag.Title = "Crear cuenta";
     var tiposDeCuenta = new[]
     {
-        new SelectListItem { Value = Roles.Proveedor, Text = "Proveedor (envío ofertas a licitaciones)", Selected = Model.Rol == Roles.Proveedor },
-        new SelectListItem { Value = Roles.Comprador, Text = "Comprador (personal de la clínica)", Selected = Model.Rol == Roles.Comprador }
+        new SelectListItem { Value = MediHub.Domain.Constants.Roles.Proveedor, Text = "Proveedor (envío ofertas a licitaciones)", Selected = Model.Rol == MediHub.Domain.Constants.Roles.Proveedor },
+        new SelectListItem { Value = MediHub.Domain.Constants.Roles.Comprador, Text = "Comprador (personal de la clínica)", Selected = Model.Rol == MediHub.Domain.Constants.Roles.Comprador }
     };
 }
 
@@ -90,7 +90,7 @@
             var selector = document.getElementById("selectorRol");
             var bloque = document.getElementById("datosProveedor");
             selector.addEventListener("change", function () {
-                bloque.classList.toggle("d-none", selector.value !== "@Roles.Proveedor");
+                bloque.classList.toggle("d-none", selector.value !== "@MediHub.Domain.Constants.Roles.Proveedor");
             });
         })();
     </script>

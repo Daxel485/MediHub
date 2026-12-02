@@ -15,8 +15,10 @@ namespace MediHub.Domain.Entities
         public DateTime? FechaDeModificacion { get; set; }
         public bool Estado { get; set; }
         public EstadoLicitacion EstadoDelProceso { get; set; } = EstadoLicitacion.Borrador;
+        public string RutaTerminos { get; set; }
 
         public virtual ICollection<Oferta> Ofertas { get; set; } = new List<Oferta>();
+        public virtual ICollection<ItemLicitacion> Items { get; set; } = new List<ItemLicitacion>();
 
         // Objeto de estado (patrón State) que corresponde al valor persistido. No se mapea a la base.
         public EstadoLicitacionBase EstadoActual => EstadoLicitacionBase.Para(EstadoDelProceso);

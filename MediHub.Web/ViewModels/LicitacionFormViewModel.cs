@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Web;
 
 namespace MediHub.Web.ViewModels
 {
@@ -15,5 +17,10 @@ namespace MediHub.Web.ViewModels
         [DataType(DataType.Date)]
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime FechaDeCierre { get; set; }
+
+        [Display(Name = "Términos de referencia (PDF)")]
+        public HttpPostedFileBase ArchivoTerminos { get; set; }
+
+        public List<ItemLicitacionViewModel> Items { get; set; } = new List<ItemLicitacionViewModel>();
     }
 }

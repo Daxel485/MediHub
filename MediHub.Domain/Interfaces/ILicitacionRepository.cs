@@ -16,5 +16,9 @@ namespace MediHub.Domain.Interfaces
         IReadOnlyList<Oferta> ObtenerOfertas(int idLicitacion);
         Oferta ObtenerOferta(int idOferta);
         void ActualizarOferta(Oferta oferta);
+        ItemLicitacion ObtenerItem(int idItemLicitacion);
+        void AgregarItem(ItemLicitacion item);
+        void ActualizarItem(ItemLicitacion item);
+        void EliminarItem(ItemLicitacion item);
     }
 }

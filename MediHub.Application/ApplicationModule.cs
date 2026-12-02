@@ -12,16 +12,15 @@ namespace MediHub.Application
     {
         protected override void Load(ContainerBuilder builder)
         {
-            builder.RegisterType<Services.TerminosLicitacionBase>()
-                .As<Interfaces.ITerminosLicitacion>()
-                .PreserveExistingDefaults()
-                .SingleInstance();
-
             var ensamblado = ThisAssembly;
 
             builder.RegisterAssemblyTypes(ensamblado)
                 .Where(t => t.Name.EndsWith("Service"))
                 .AsImplementedInterfaces()
+                .InstancePerRequest();
+
+            builder.RegisterType<Services.TerminosLicitacionService>()
+                .As<Interfaces.ITerminosLicitacion>()
                 .InstancePerRequest();
 
             // Fábricas de notificaciones (patrón Factory Method); el servicio las recibe como IEnumerable.

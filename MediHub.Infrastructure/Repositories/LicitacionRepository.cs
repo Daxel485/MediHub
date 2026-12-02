@@ -18,20 +18,20 @@ namespace MediHub.Infrastructure.Repositories
 
         public IReadOnlyList<Licitacion> ObtenerTodas()
         {
-            return _contexto.Licitaciones.AsNoTracking().Include(l => l.Ofertas)
+            return _contexto.Licitaciones.AsNoTracking().Include(l => l.Ofertas).Include(l => l.Items)
                 .OrderByDescending(l => l.FechaDeRegistro)
                 .ToList();
         }
 
         public Licitacion ObtenerPorId(int idLicitacion)
         {
-            return _contexto.Licitaciones.AsNoTracking().Include(l => l.Ofertas)
+            return _contexto.Licitaciones.AsNoTracking().Include(l => l.Ofertas).Include(l => l.Items)
                 .SingleOrDefault(l => l.IdLicitacion == idLicitacion);
         }
 
         public Licitacion ObtenerParaActualizar(int idLicitacion)
         {
-            return _contexto.Licitaciones.Include("Ofertas.Proveedor")
+            return _contexto.Licitaciones.Include("Ofertas.Proveedor").Include(l => l.Items)
                 .SingleOrDefault(l => l.IdLicitacion == idLicitacion);
         }
 
@@ -66,6 +66,28 @@ namespace MediHub.Infrastructure.Repositories
 
         public void ActualizarOferta(Oferta oferta)
         {
+            _contexto.SaveChanges();
+        }
+
+        public ItemLicitacion ObtenerItem(int idItemLicitacion)
+        {
+            return _contexto.ItemsLicitacion.Find(idItemLicitacion);
+        }
+
+        public void AgregarItem(ItemLicitacion item)
+        {
+            _contexto.ItemsLicitacion.Add(item);
+            _contexto.SaveChanges();
+        }
+
+        public void ActualizarItem(ItemLicitacion item)
+        {
+            _contexto.SaveChanges();
+        }
+
+        public void EliminarItem(ItemLicitacion item)
+        {
+            _contexto.ItemsLicitacion.Remove(item);
             _contexto.SaveChanges();
         }
     }
