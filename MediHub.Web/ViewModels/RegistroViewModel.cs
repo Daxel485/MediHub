@@ -52,7 +52,7 @@ namespace MediHub.Web.ViewModels
 
         [Required(ErrorMessage = "Confirme la contraseña.")]
         [DataType(DataType.Password)]
-        [System.ComponentModel.DataAnnotations.Compare("Contrasena", ErrorMessage = "Las contraseñas no coinciden.")]
+        [Compare("Contrasena", ErrorMessage = "Las contraseñas no coinciden.")]
         [Display(Name = "Confirmar contraseña")]
         public string ConfirmarContrasena { get; set; }
 

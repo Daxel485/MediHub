@@ -17,10 +17,5 @@ namespace MediHub.Application.Interfaces
         Resultado Publicar(int idLicitacion);
         Resultado IniciarEvaluacion(int idLicitacion);
         Resultado Cerrar(int idLicitacion);
-
-        Resultado ActualizarTerminos(int idLicitacion, string rutaTerminos);
-        Resultado AgregarItem(ItemLicitacionDto item);
-        Resultado ActualizarItem(ItemLicitacionDto item);
-        Resultado EliminarItem(int idItemLicitacion);
     }
 }

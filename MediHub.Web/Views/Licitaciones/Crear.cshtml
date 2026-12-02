@@ -1,15 +1,14 @@
 @model MediHub.Web.ViewModels.LicitacionFormViewModel
 @{
     ViewBag.Title = "Nueva licitación";
-    var items = Model.Items ?? new System.Collections.Generic.List<MediHub.Web.ViewModels.ItemLicitacionViewModel>();
 }
 
 <h1 class="h3 mb-3">Nueva licitación</h1>
 
-@using (Html.BeginForm("Crear", "Licitaciones", FormMethod.Post, new { enctype = "multipart/form-data" }))
+@using (Html.BeginForm())
 {
     @Html.AntiForgeryToken()
-    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
     <div class="mb-3">
         @Html.LabelFor(m => m.Titulo, new { @class = "form-label" })
@@ -26,118 +25,7 @@
         @Html.TextBoxFor(m => m.FechaDeCierre, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
         @Html.ValidationMessageFor(m => m.FechaDeCierre, "", new { @class = "text-danger" })
     </div>
-    <div class="mb-4">
-        @Html.LabelFor(m => m.ArchivoTerminos, new { @class = "form-label" })
-        <input type="file" name="ArchivoTerminos" id="ArchivoTerminos" accept=".pdf,application/pdf" class="form-control" />
-        <small class="text-muted">Opcional. Solo formato PDF, máximo 5 MB.</small>
-        @Html.ValidationMessageFor(m => m.ArchivoTerminos, "", new { @class = "text-danger d-block" })
-    </div>
-
-    <div class="d-flex justify-content-between align-items-center mb-2">
-        <h2 class="h5 mb-0">Ítems de la licitación</h2>
-        <button type="button" id="btnAgregarItem" class="btn btn-sm btn-outline-primary">+ Agregar ítem</button>
-    </div>
-
-    <div id="contenedorItems" class="mb-4">
-        @for (var i = 0; i < items.Count; i++)
-        {
-            <div class="card mb-2 fila-item">
-                <div class="card-body">
-                    <div class="row g-2 align-items-end">
-                        <div class="col-md-4">
-                            <label class="form-label">Descripción</label>
-                            <input type="text" name="Items[@i].Descripcion" value="@items[i].Descripcion"
-                                   class="form-control form-control-sm" maxlength="500" required />
-                        </div>
-                        <div class="col-md-2">
-                            <label class="form-label">Cantidad</label>
-                            <input type="number" name="Items[@i].Cantidad" value="@items[i].Cantidad.ToString(System.Globalization.CultureInfo.InvariantCulture)"
-                                   class="form-control form-control-sm" step="any" min="0.0001" required />
-                        </div>
-                        <div class="col-md-2">
-                            <label class="form-label">Unidad</label>
-                            <input type="text" name="Items[@i].Unidad" value="@items[i].Unidad"
-                                   class="form-control form-control-sm" maxlength="50" required />
-                        </div>
-                        <div class="col-md-2">
-                            <label class="form-label">Vida útil (meses)</label>
-                            <input type="number" name="Items[@i].VidaUtilMinimaMeses" value="@items[i].VidaUtilMinimaMeses"
-                                   class="form-control form-control-sm" min="0" required />
-                        </div>
-                        <div class="col-md-2 d-flex justify-content-between align-items-center">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="Items[@i].RequiereCadenaDeFrio"
-                                       value="true" @(items[i].RequiereCadenaDeFrio ? "checked" : "") />
-                                <label class="form-check-label">Frío</label>
-                            </div>
-                            <button type="button" class="btn btn-sm btn-outline-danger btn-quitar-item">Quitar</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        }
-    </div>
 
     <button type="submit" class="btn btn-primary">Guardar</button>
     @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-outline-secondary" })
-}
-
-@section scripts {
-    <script>
-        (function () {
-            const contenedor = document.getElementById("contenedorItems");
-            const boton = document.getElementById("btnAgregarItem");
-
-            function reindexar() {
-                const filas = contenedor.querySelectorAll(".fila-item");
-                filas.forEach((fila, indice) => {
-                    fila.querySelectorAll("input").forEach(input => {
-                        input.name = input.name.replace(/Items\[\d+\]/, "Items[" + indice + "]");
-                    });
-                });
-            }
-
-            boton.addEventListener("click", function () {
-                const indice = contenedor.querySelectorAll(".fila-item").length;
-                const card = document.createElement("div");
-                card.className = "card mb-2 fila-item";
-                card.innerHTML =
-                    '<div class="card-body">' +
-                    '  <div class="row g-2 align-items-end">' +
-                    '    <div class="col-md-4">' +
-                    '      <label class="form-label">Descripción</label>' +
-                    '      <input type="text" name="Items[' + indice + '].Descripcion" class="form-control form-control-sm" maxlength="500" required />' +
-                    '    </div>' +
-                    '    <div class="col-md-2">' +
-                    '      <label class="form-label">Cantidad</label>' +
-                    '      <input type="number" name="Items[' + indice + '].Cantidad" class="form-control form-control-sm" step="any" min="0.0001" required />' +
-                    '    </div>' +
-                    '    <div class="col-md-2">' +
-                    '      <label class="form-label">Unidad</label>' +
-                    '      <input type="text" name="Items[' + indice + '].Unidad" class="form-control form-control-sm" maxlength="50" required />' +
-                    '    </div>' +
-                    '    <div class="col-md-2">' +
-                    '      <label class="form-label">Vida útil (meses)</label>' +
-                    '      <input type="number" name="Items[' + indice + '].VidaUtilMinimaMeses" value="0" class="form-control form-control-sm" min="0" required />' +
-                    '    </div>' +
-                    '    <div class="col-md-2 d-flex justify-content-between align-items-center">' +
-                    '      <div class="form-check">' +
-                    '        <input class="form-check-input" type="checkbox" name="Items[' + indice + '].RequiereCadenaDeFrio" value="true" />' +
-                    '        <label class="form-check-label">Frío</label>' +
-                    '      </div>' +
-                    '      <button type="button" class="btn btn-sm btn-outline-danger btn-quitar-item">Quitar</button>' +
-                    '    </div>' +
-                    '  </div>' +
-                    '</div>';
-                contenedor.appendChild(card);
-            });
-
-            contenedor.addEventListener("click", function (e) {
-                if (e.target.classList.contains("btn-quitar-item")) {
-                    e.target.closest(".fila-item").remove();
-                    reindexar();
-                }
-            });
-        })();
-    </script>
 }

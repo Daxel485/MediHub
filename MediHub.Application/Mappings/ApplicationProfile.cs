@@ -3,7 +3,6 @@ using AutoMapper;
 using MediHub.Application.Common;
 using MediHub.Application.DTOs;
 using MediHub.Domain.Entities;
-using MediHub.Domain.Enums;
 
 namespace MediHub.Application.Mappings
 {
@@ -35,8 +34,6 @@ namespace MediHub.Application.Mappings
                 .ForMember(d => d.CantidadDeOfertas, o => o.MapFrom(s => s.Ofertas.Count))
                 .ForMember(d => d.OfertasPendientes,
                     o => o.MapFrom(s => s.Ofertas.Count(of => !of.Sincronizada)))
-                .ForMember(d => d.TienePdf, o => o.MapFrom(s => !string.IsNullOrEmpty(s.RutaTerminos)))
-                .ForMember(d => d.PuedeEditar, o => o.MapFrom(s => s.EstadoDelProceso == EstadoLicitacion.Borrador))
                 .ForMember(d => d.EstadoDelProcesoDescripcion, o => o.MapFrom(s => s.EstadoActual.Nombre))
                 .ForMember(d => d.PuedePublicar, o => o.MapFrom(s => s.EstadoActual.PuedePublicar))
                 .ForMember(d => d.PuedeIniciarEvaluacion, o => o.MapFrom(s => s.EstadoActual.PuedeIniciarEvaluacion))
@@ -48,12 +45,7 @@ namespace MediHub.Application.Mappings
             CreateMap<LicitacionDto, Licitacion>()
                 .ForMember(d => d.FechaDeModificacion, o => o.Ignore())
                 .ForMember(d => d.EstadoDelProceso, o => o.Ignore())
-                .ForMember(d => d.Ofertas, o => o.Ignore())
-                .ForMember(d => d.Items, o => o.Ignore());
-
-            CreateMap<ItemLicitacion, ItemLicitacionDto>();
-            CreateMap<ItemLicitacionDto, ItemLicitacion>()
-                .ForMember(d => d.Licitacion, o => o.Ignore());
+                .ForMember(d => d.Ofertas, o => o.Ignore());
 
             CreateMap<Licitacion, LicitacionVigenteDto>();
             CreateMap<DetalleOferta, DetalleOfertaDto>();

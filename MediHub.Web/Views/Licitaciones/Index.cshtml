@@ -40,10 +40,7 @@
                     </td>
                     <td>@Html.Partial("_EstadoLicitacion", licitacion.EstadoDelProceso)</td>
                     <td>@Html.Partial("_Estado", licitacion.Estado)</td>
-                    <td>
-                        @Html.ActionLink("Detalle", "Detalle", new { id = licitacion.IdLicitacion }, new { @class = "btn btn-sm btn-outline-secondary" })
-                        @Html.ActionLink("Gestionar", "Ofertas", new { id = licitacion.IdLicitacion }, new { @class = "btn btn-sm btn-outline-primary" })
-                    </td>
+                    <td>@Html.ActionLink("Gestionar", "Ofertas", new { id = licitacion.IdLicitacion }, new { @class = "btn btn-sm btn-outline-primary" })</td>
                 </tr>
             }
         </tbody>

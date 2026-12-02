@@ -74,7 +74,6 @@
     <Compile Include="Common\Resultado.cs" />
     <Compile Include="Common\TipoConfiguracionExtensions.cs" />
     <Compile Include="DTOs\ConfiguracionProveedorDto.cs" />
-    <Compile Include="DTOs\ItemLicitacionDto.cs" />
     <Compile Include="DTOs\LicitacionDto.cs" />
     <Compile Include="DTOs\OfertaDto.cs" />
     <Compile Include="DTOs\ProveedorDto.cs" />
@@ -103,7 +102,6 @@
     <Compile Include="Services\ServicioBase.cs" />
     <Compile Include="Services\UsuarioService.cs" />
     <Compile Include="Validators\ConfiguracionProveedorDtoValidator.cs" />
-    <Compile Include="Validators\ItemLicitacionDtoValidator.cs" />
     <Compile Include="Validators\LicitacionDtoValidator.cs" />
     <Compile Include="Validators\ProveedorDtoValidator.cs" />
     <Compile Include="Validators\UsuarioDtoValidator.cs" />
@@ -113,7 +111,6 @@
     <Compile Include="Interfaces\ITerminosLicitacion.cs" />
     <Compile Include="Services\PortalOfertasService.cs" />
     <Compile Include="Services\TerminosLicitacionBase.cs" />
-    <Compile Include="Services\TerminosLicitacionService.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

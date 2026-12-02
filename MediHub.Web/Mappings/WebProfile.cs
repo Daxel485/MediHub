@@ -44,9 +44,6 @@ namespace MediHub.Web.Mappings
                 .ForMember(d => d.Estado, o => o.Ignore())
                 .ForMember(d => d.CantidadDeOfertas, o => o.Ignore())
                 .ForMember(d => d.OfertasPendientes, o => o.Ignore())
-                .ForMember(d => d.RutaTerminos, o => o.Ignore())
-                .ForMember(d => d.TienePdf, o => o.Ignore())
-                .ForMember(d => d.PuedeEditar, o => o.Ignore())
                 .ForMember(d => d.EstadoDelProceso, o => o.Ignore())
                 .ForMember(d => d.EstadoDelProcesoDescripcion, o => o.Ignore())
                 .ForMember(d => d.PuedePublicar, o => o.Ignore())
@@ -54,9 +51,6 @@ namespace MediHub.Web.Mappings
                 .ForMember(d => d.PuedeAdjudicar, o => o.Ignore())
                 .ForMember(d => d.PuedeCerrar, o => o.Ignore())
                 .ForMember(d => d.PermiteSincronizarOfertas, o => o.Ignore());
-
-            CreateMap<ItemLicitacionViewModel, ItemLicitacionDto>();
-            CreateMap<ItemLicitacionDto, ItemLicitacionViewModel>();
         }
     }
 }

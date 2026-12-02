@@ -86,10 +86,6 @@
     <Compile Include="Migrations\202611271200000_CicloDeVidaLicitacion.Designer.cs">
       <DependentUpon>202611271200000_CicloDeVidaLicitacion.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\202612011710000_ItemsYTerminosLicitacion.cs" />
-    <Compile Include="Migrations\202612011710000_ItemsYTerminosLicitacion.Designer.cs">
-      <DependentUpon>202612011710000_ItemsYTerminosLicitacion.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\202611201400000_PortalOfertas.cs" />
     <Compile Include="Migrations\202611201400000_PortalOfertas.Designer.cs">
@@ -118,9 +114,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202611271200000_CicloDeVidaLicitacion.resx">
       <DependentUpon>202611271200000_CicloDeVidaLicitacion.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\202612011710000_ItemsYTerminosLicitacion.resx">
-      <DependentUpon>202612011710000_ItemsYTerminosLicitacion.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
