@@ -29,6 +29,10 @@
             <button type="submit" class="btn btn-warning">Pasar a evaluación</button>
         }
     }
+    @if (Model.IdOfertaGanadora.HasValue)
+    {
+        @Html.ActionLink("Emitir orden de compra", "Crear", "Ordenes", new { idLicitacion = licitacion.IdLicitacion }, new { @class = "btn btn-success" })
+    }
     @if (Model.PuedeCerrar)
     {
         using (Html.BeginForm("Cerrar", "Licitaciones", new { id = licitacion.IdLicitacion }, FormMethod.Post,

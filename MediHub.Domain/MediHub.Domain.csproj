@@ -46,6 +46,9 @@
     <Compile Include="Entities\ResumenMensualProveedor.cs" />
     <Compile Include="Entities\Usuario.cs" />
     <Compile Include="Enums\EstadoLicitacion.cs" />
+    <Compile Include="Enums\EstadoOrden.cs" />
+    <Compile Include="Entities\Orden.cs" />
+    <Compile Include="Interfaces\IOrdenRepository.cs" />
     <Compile Include="Enums\TipoConfiguracion.cs" />
     <Compile Include="Enums\TipoEvento.cs" />
     <Compile Include="Estados\EstadoAdjudicada.cs" />

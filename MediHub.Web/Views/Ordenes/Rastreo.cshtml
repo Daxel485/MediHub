@@ -1,0 +1,61 @@
+@model MediHub.Web.ViewModels.RastreoViewModel
+@using MediHub.Domain.Enums
+@{
+    ViewBag.Title = "Rastrear orden";
+    var pasos = new[] { EstadoOrden.Emitida, EstadoOrden.Confirmada, EstadoOrden.EnTransito, EstadoOrden.Entregada };
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h3 mb-3">Rastrear orden de compra</h1>
+
+        @using (Html.BeginForm("Rastreo", "Ordenes", FormMethod.Get, new { @class = "mb-4" }))
+        {
+            @Html.LabelFor(m => m.Formulario.Codigo, new { @class = "form-label" })
+            <div class="input-group">
+                @Html.TextBoxFor(m => m.Formulario.Codigo, new { @class = "form-control", placeholder = "00000000-0000-0000-0000-000000000000", autocomplete = "off" })
+                <button type="submit" class="btn btn-primary">Buscar</button>
+            </div>
+            @Html.ValidationMessageFor(m => m.Formulario.Codigo, "", new { @class = "text-danger" })
+        }
+
+        @if (Model.Resultado != null)
+        {
+            var orden = Model.Resultado;
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">@orden.TituloLicitacion @Html.Partial("_EstadoOrden", orden.Estado)</h2>
+                    <p class="text-muted mb-3">Proveedor: @orden.NombreProveedor · Entrega estimada: @orden.FechaDeEntregaEstimada.ToString("dd/MM/yyyy")</p>
+
+                    @if (orden.Estado == EstadoOrden.Cancelada)
+                    {
+                        <div class="alert alert-danger mb-0">La orden fue cancelada.</div>
+                    }
+                    else
+                    {
+                        <ol class="list-group list-group-numbered">
+                            @foreach (var paso in pasos)
+                            {
+                                var completado = (int)paso <= (int)orden.Estado;
+                                <li class="list-group-item @(completado ? "list-group-item-success" : "text-muted")">
+                                    @MediHub.Domain.Entities.Orden.Describir(paso)
+                                </li>
+                            }
+                        </ol>
+                    }
+                    <p class="small text-muted mt-3 mb-0">
+                        Emitida el @orden.FechaDeRegistro.ToString("dd/MM/yyyy")
+                        @if (orden.FechaDeModificacion.HasValue)
+                        {
+                            <text>· último cambio el @orden.FechaDeModificacion.Value.ToString("dd/MM/yyyy HH:mm")</text>
+                        }
+                    </p>
+                </div>
+            </div>
+        }
+        else if (Model.Buscado && ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-warning">No existe una orden con ese código de rastreo.</div>
+        }
+    </div>
+</div>

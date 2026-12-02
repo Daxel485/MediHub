@@ -1,0 +1,14 @@
+@model MediHub.Domain.Enums.EstadoOrden
+@using MediHub.Domain.Enums
+@{
+    string clase;
+    switch (Model)
+    {
+        case EstadoOrden.Emitida: clase = "text-bg-secondary"; break;
+        case EstadoOrden.Confirmada: clase = "text-bg-primary"; break;
+        case EstadoOrden.EnTransito: clase = "text-bg-warning"; break;
+        case EstadoOrden.Entregada: clase = "text-bg-success"; break;
+        default: clase = "text-bg-danger"; break;
+    }
+}
+<span class="badge @clase">@MediHub.Domain.Entities.Orden.Describir(Model)</span>

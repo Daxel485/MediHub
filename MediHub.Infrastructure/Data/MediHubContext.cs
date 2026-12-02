@@ -19,6 +19,7 @@ namespace MediHub.Infrastructure.Data
         public DbSet<Licitacion> Licitaciones { get; set; }
         public DbSet<Oferta> Ofertas { get; set; }
         public DbSet<Adjudicacion> Adjudicaciones { get; set; }
+        public DbSet<Orden> Ordenes { get; set; }
         public DbSet<BitacoraEvento> Bitacora { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
@@ -34,6 +35,7 @@ namespace MediHub.Infrastructure.Data
             ConfigurarOferta(modelBuilder);
             ConfigurarDetalles(modelBuilder);
             ConfigurarAdjudicacion(modelBuilder);
+            ConfigurarOrden(modelBuilder);
             ConfigurarBitacora(modelBuilder);
         }
 
@@ -123,6 +125,24 @@ namespace MediHub.Infrastructure.Data
             e.Property(a => a.IdLicitacion).HasDatabaseGeneratedOption(DatabaseGeneratedOption.None);
             e.HasRequired(a => a.Licitacion).WithOptional();
             e.HasRequired(a => a.Oferta).WithMany().HasForeignKey(a => a.IdOferta);
+        }
+
+        private static void ConfigurarOrden(DbModelBuilder mb)
+        {
+            var e = mb.Entity<Orden>();
+            e.ToTable("OrdenDeCompra").HasKey(o => o.IdOrden);
+            e.Property(o => o.CodigoDeRastreo)
+                .HasColumnAnnotation(IndexAnnotation.AnnotationName, IndiceUnico("IX_OrdenDeCompra_CodigoDeRastreo"));
+            // Una sola orden de compra por licitación.
+            e.Property(o => o.IdLicitacion)
+                .HasColumnAnnotation(IndexAnnotation.AnnotationName, IndiceUnico("IX_OrdenDeCompra_IdLicitacion"));
+            e.Property(o => o.Monto).HasPrecision(18, 2);
+            e.Property(o => o.DireccionDeEntrega).IsRequired().HasMaxLength(300).IsUnicode(false);
+            e.Property(o => o.Observaciones).HasMaxLength(500).IsUnicode(false);
+            e.Property(o => o.MotivoDeCancelacion).HasMaxLength(300).IsUnicode(false);
+            e.HasRequired(o => o.Licitacion).WithMany().HasForeignKey(o => o.IdLicitacion);
+            e.HasRequired(o => o.Oferta).WithMany().HasForeignKey(o => o.IdOferta);
+            e.HasRequired(o => o.Proveedor).WithMany().HasForeignKey(o => o.IdProveedor);
         }
 
         private static void ConfigurarBitacora(DbModelBuilder mb)

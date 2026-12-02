@@ -49,6 +49,15 @@ namespace MediHub.Application.Mappings
 
             CreateMap<Licitacion, LicitacionVigenteDto>();
             CreateMap<DetalleOferta, DetalleOfertaDto>();
+            CreateMap<Orden, OrdenDto>()
+                .ForMember(d => d.TituloLicitacion, o => o.MapFrom(s => s.Licitacion.Titulo))
+                .ForMember(d => d.NombreProveedor, o => o.MapFrom(s => s.Proveedor.Nombre))
+                .ForMember(d => d.EstadoDescripcion, o => o.MapFrom(s => Orden.Describir(s.Estado)));
+            CreateMap<Adjudicacion, LicitacionParaOrdenDto>()
+                .ForMember(d => d.Titulo, o => o.MapFrom(s => s.Licitacion.Titulo))
+                .ForMember(d => d.NombreProveedor, o => o.MapFrom(s => s.Oferta.Proveedor.Nombre))
+                .ForMember(d => d.Monto, o => o.MapFrom(s => s.Oferta.Monto));
+
             CreateMap<Oferta, OfertaDto>()
                 .ForMember(d => d.NombreProveedor, o => o.MapFrom(s => s.Proveedor.Nombre));
         }

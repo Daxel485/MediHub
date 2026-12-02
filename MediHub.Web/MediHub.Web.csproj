@@ -172,6 +172,10 @@
     <Compile Include="Controllers\CuentaController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\LicitacionesController.cs" />
+    <Compile Include="Controllers\OrdenesController.cs" />
+    <Compile Include="FormModels\OrdenFormModels.cs" />
+    <Compile Include="ViewModels\EstadoHttpViewModel.cs" />
+    <Compile Include="ViewModels\OrdenViewModels.cs" />
     <Compile Include="Controllers\ProveedoresController.cs" />
     <Compile Include="Controllers\ReportesController.cs" />
     <Compile Include="Controllers\UsuariosController.cs" />
@@ -220,6 +224,12 @@
     <Content Include="Views\Cuenta\Registro.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Licitaciones\Crear.cshtml" />
+    <Content Include="Views\Ordenes\Crear.cshtml" />
+    <Content Include="Views\Ordenes\Detalle.cshtml" />
+    <Content Include="Views\Ordenes\Index.cshtml" />
+    <Content Include="Views\Ordenes\Rastreo.cshtml" />
+    <Content Include="Views\Shared\_EstadoOrden.cshtml" />
+    <Content Include="Views\Shared\EstadoHttp.cshtml" />
     <Content Include="Views\Licitaciones\Index.cshtml" />
     <Content Include="Views\Licitaciones\Ofertas.cshtml" />
     <Content Include="Views\Proveedores\Crear.cshtml" />

@@ -1,0 +1,94 @@
+@model MediHub.Web.ViewModels.OrdenDetalleViewModel
+@using MediHub.Application.DTOs
+@{
+    ViewBag.Title = "Orden " + Model.IdOrden;
+    // Acciones sin datos adicionales: (visible, acción, texto, clase del botón).
+    var acciones = new[]
+    {
+        Tuple.Create(Model.MostrarConfirmar, AccionOrden.Confirmar, "Confirmar orden", "btn-primary"),
+        Tuple.Create(Model.MostrarDespachar, AccionOrden.Despachar, "Marcar como despachada", "btn-warning"),
+        Tuple.Create(Model.MostrarEntregar, AccionOrden.Entregar, "Registrar entrega", "btn-success")
+    };
+}
+
+<div class="mb-3">
+    @Html.ActionLink("← Volver a órdenes", "Index", null, new { @class = "small" })
+    <h1 class="h3 mt-2">Orden de compra N.º @Model.IdOrden @Html.Partial("_EstadoOrden", Model.Estado)</h1>
+    <p class="text-muted mb-0">Código de rastreo: <code>@Model.CodigoDeRastreo</code></p>
+</div>
+
+@Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Licitación</dt>
+                    <dd class="col-sm-7">@Model.TituloLicitacion</dd>
+                    <dt class="col-sm-5">Proveedor</dt>
+                    <dd class="col-sm-7">@Model.NombreProveedor</dd>
+                    <dt class="col-sm-5">Monto</dt>
+                    <dd class="col-sm-7">₡@Model.Monto.ToString("N2")</dd>
+                    <dt class="col-sm-5">Dirección de entrega</dt>
+                    <dd class="col-sm-7">@Model.DireccionDeEntrega</dd>
+                    <dt class="col-sm-5">Entrega estimada</dt>
+                    <dd class="col-sm-7">@Model.FechaDeEntregaEstimada.ToString("dd/MM/yyyy")</dd>
+                    @if (!string.IsNullOrEmpty(Model.Observaciones))
+                    {
+                        <dt class="col-sm-5">Observaciones</dt>
+                        <dd class="col-sm-7">@Model.Observaciones</dd>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.MotivoDeCancelacion))
+                    {
+                        <dt class="col-sm-5">Motivo de cancelación</dt>
+                        <dd class="col-sm-7">@Model.MotivoDeCancelacion</dd>
+                    }
+                    <dt class="col-sm-5">Emitida</dt>
+                    <dd class="col-sm-7">@Model.FechaDeRegistro.ToString("dd/MM/yyyy HH:mm")</dd>
+                    @if (Model.FechaDeModificacion.HasValue)
+                    {
+                        <dt class="col-sm-5">Último cambio</dt>
+                        <dd class="col-sm-7">@Model.FechaDeModificacion.Value.ToString("dd/MM/yyyy HH:mm")</dd>
+                    }
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        @if (Model.MostrarConfirmar || Model.MostrarDespachar || Model.MostrarEntregar || Model.MostrarCancelar)
+        {
+            <div class="card">
+                <div class="card-body d-grid gap-2">
+                    <h2 class="h6">Acciones</h2>
+                    @foreach (var accion in acciones.Where(a => a.Item1))
+                    {
+                        using (Html.BeginForm("CambiarEstado", "Ordenes", new { id = Model.IdOrden }, FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="CambioEstado.Accion" value="@accion.Item2" />
+                            <button type="submit" class="btn @accion.Item4 w-100">@accion.Item3</button>
+                        }
+                    }
+                    @if (Model.MostrarCancelar)
+                    {
+                        using (Html.BeginForm("CambiarEstado", "Ordenes", new { id = Model.IdOrden }, FormMethod.Post,
+                            new { onsubmit = "return confirm('¿Desea cancelar la orden? Esta acción no se puede deshacer.');" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="CambioEstado.Accion" value="@AccionOrden.Cancelar" />
+                            <div class="mb-2">
+                                @Html.LabelFor(m => m.CambioEstado.Motivo, new { @class = "form-label" })
+                                @Html.TextAreaFor(m => m.CambioEstado.Motivo, 2, 40, new { @class = "form-control", maxlength = "300" })
+                                @Html.ValidationMessageFor(m => m.CambioEstado.Motivo, "", new { @class = "text-danger" })
+                            </div>
+                            <button type="submit" class="btn btn-outline-danger w-100">Cancelar orden</button>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+

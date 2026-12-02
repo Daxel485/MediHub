@@ -174,6 +174,10 @@ La autenticación usa ASP.NET Identity 2.0 con OWIN (`MediHub.Web/Startup.cs`). 
 | Licitaciones (gestión, ofertas, adjudicación) | No | Sí | No |
 | Portal del proveedor (licitaciones vigentes y ofertas) | No | No | Sí |
 | Reportes, Configuraciones, Usuarios | Sí | No | No |
+| Órdenes (listado y detalle) | Sí | Sí | Solo las suyas |
+| Órdenes (emitir, entregar, cancelar) | Sí | Sí | No |
+| Órdenes (confirmar, despachar) | No | No | Sí |
+| Rastreo de órdenes por código | Público | Público | Público |
 | Home, Cuenta (perfil) | Sí | Sí | Sí |
 
 **Registro.** Cualquier persona puede crear una cuenta de Comprador o de Proveedor; el Administrador no se puede elegir.
@@ -188,3 +192,45 @@ Una cuenta de Proveedor crea (o enlaza, si la identificación ya existía sin cu
   que devuelve el `IdProveedor`.
 - Con sesión pero sin el rol necesario se redirige a `/Cuenta/AccesoDenegado` (ver `Startup.cs`).
 
+## Avance 4 (Persona 4): capa Web MVC y órdenes de compra
+
+Al adjudicar una licitación, el comprador emite la **orden de compra** desde **Ver ofertas → Emitir orden de compra** o desde
+**Órdenes → Nueva orden**. La orden toma el proveedor y el monto de la oferta ganadora y recibe un código de rastreo (`Guid`).
+Cada licitación admite una sola orden.
+
+**Ciclo de la orden** (`Orden` en el dominio; cada transición valida el estado actual):
+
+| Estado | Acción siguiente | Quién |
+|---|---|---|
+| Emitida | Confirmar / Cancelar | Proveedor / Comprador |
+| Confirmada | Despachar / Cancelar | Proveedor / Comprador |
+| En tránsito | Entregar | Comprador |
+| Entregada, Cancelada | — | — |
+
+### Autofac
+
+`AutofacConfig` registra los módulos de cada capa: `InfrastructureModule` (`MediHubContext` por solicitud y los
+repositorios, entre ellos `OrdenRepository`), `ApplicationModule` (servicios, validadores de FluentValidation y la
+configuración de AutoMapper con los perfiles de aplicación y web) y los controladores. Al construir el contenedor se ejecuta
+`MapperConfiguration.AssertConfigurationIsValid()`, de modo que un mapeo incompleto detiene el arranque.
+
+### AutoMapper
+
+- `WebProfile`: `CrearOrdenFormModel → CrearOrdenRequest`, `CambioEstadoOrdenFormModel → CambiarEstadoOrdenRequest` y
+  `OrdenDto → OrdenFilaViewModel / OrdenDetalleViewModel / OrdenRastreoViewModel`.
+- `ApplicationProfile`: `Orden → OrdenDto` y `Adjudicacion → LicitacionParaOrdenDto`.
+
+### `OrdenesController`
+
+- **Listado** (`Index`), **detalle** (`Detalle/{id}`), **crear** (`Crear`, GET/POST), **cambios de estado** (`CambiarEstado`,
+  POST) y **rastreo** (`Rastreo?codigo=...`, sin sesión; no muestra montos ni la dirección de entrega).
+- Los formularios usan `FormModels` y las vistas `ViewModels`; la entidad nunca llega a la vista.
+- Post/Redirect/Get: tras guardar se redirige al detalle y el mensaje viaja en `TempData`.
+- Los errores de validación del servicio se copian a `ModelState` con el nombre del campo del formulario.
+- Códigos HTTP según el resultado del servicio (`Resultado.Fallo`): **400** datos inválidos, **403** la orden no pertenece al
+  proveedor o la acción no corresponde a su rol, **404** orden o adjudicación inexistente, **409** la transición no es válida
+  para el estado actual o la licitación ya tiene orden.
+
+### Datos
+
+La migración EF6 `OrdenesDeCompra` crea la tabla `OrdenDeCompra` con índices únicos en `CodigoDeRastreo` e `IdLicitacion`.
