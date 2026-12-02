@@ -86,6 +86,10 @@
     <Compile Include="Migrations\202611271200000_CicloDeVidaLicitacion.Designer.cs">
       <DependentUpon>202611271200000_CicloDeVidaLicitacion.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612021200000_OrdenesDeCompra.cs" />
+    <Compile Include="Migrations\202612021200000_OrdenesDeCompra.Designer.cs">
+      <DependentUpon>202612021200000_OrdenesDeCompra.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\202611201400000_PortalOfertas.cs" />
     <Compile Include="Migrations\202611201400000_PortalOfertas.Designer.cs">
@@ -95,6 +99,7 @@
     <Compile Include="Repositories\BitacoraRepository.cs" />
     <Compile Include="Repositories\ConfiguracionProveedorRepository.cs" />
     <Compile Include="Repositories\LicitacionRepository.cs" />
+    <Compile Include="Repositories\OrdenRepository.cs" />
     <Compile Include="Repositories\ProveedorRepository.cs" />
     <Compile Include="Repositories\ReporteMensualRepository.cs" />
     <Compile Include="Repositories\UsuarioRepository.cs" />
@@ -111,6 +116,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202610300431061_CrearMediHub.resx">
       <DependentUpon>202610300431061_CrearMediHub.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612021200000_OrdenesDeCompra.resx">
+      <DependentUpon>202612021200000_OrdenesDeCompra.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202611271200000_CicloDeVidaLicitacion.resx">
       <DependentUpon>202611271200000_CicloDeVidaLicitacion.cs</DependentUpon>

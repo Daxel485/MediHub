@@ -1,11 +1,13 @@
 using AutoMapper;
 using MediHub.Application.DTOs;
 using MediHub.Domain.Enums;
+using MediHub.Web.FormModels;
 using MediHub.Web.ViewModels;
 
 namespace MediHub.Web.Mappings
 {
-    // Mapeos entre los ViewModels de los formularios y los DTOs de la capa de aplicación.
+    // Mapeos entre los modelos de la capa web (formularios y vistas) y los DTOs de la capa de aplicación.
+    // La configuración completa se valida al iniciar con AssertConfigurationIsValid (ver AutofacConfig).
     public class WebProfile : Profile
     {
         public WebProfile()
@@ -51,6 +53,23 @@ namespace MediHub.Web.Mappings
                 .ForMember(d => d.PuedeAdjudicar, o => o.Ignore())
                 .ForMember(d => d.PuedeCerrar, o => o.Ignore())
                 .ForMember(d => d.PermiteSincronizarOfertas, o => o.Ignore());
+
+            // Órdenes de compra: FormModel -> Request (entrada) y OrdenDto -> ViewModels (salida).
+            CreateMap<CrearOrdenFormModel, CrearOrdenRequest>()
+                .ForMember(d => d.IdLicitacion, o => o.MapFrom(s => s.IdLicitacion ?? 0))
+                .ForMember(d => d.FechaDeEntregaEstimada, o => o.MapFrom(s => s.FechaDeEntregaEstimada ?? default(System.DateTime)));
+            CreateMap<CambioEstadoOrdenFormModel, CambiarEstadoOrdenRequest>()
+                .ForMember(d => d.IdOrden, o => o.Ignore())
+                .ForMember(d => d.Accion, o => o.MapFrom(s => s.Accion ?? default(AccionOrden)));
+
+            CreateMap<OrdenDto, OrdenFilaViewModel>();
+            CreateMap<OrdenDto, OrdenRastreoViewModel>();
+            CreateMap<OrdenDto, OrdenDetalleViewModel>()
+                .ForMember(d => d.MostrarConfirmar, o => o.Ignore())
+                .ForMember(d => d.MostrarDespachar, o => o.Ignore())
+                .ForMember(d => d.MostrarEntregar, o => o.Ignore())
+                .ForMember(d => d.MostrarCancelar, o => o.Ignore())
+                .ForMember(d => d.CambioEstado, o => o.Ignore());
         }
     }
 }

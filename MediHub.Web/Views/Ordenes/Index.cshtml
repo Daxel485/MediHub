@@ -1,0 +1,54 @@
+@model IEnumerable<MediHub.Web.ViewModels.OrdenFilaViewModel>
+@using MediHub.Domain.Constants
+@{
+    ViewBag.Title = "Órdenes de compra";
+    var puedeEmitir = User.IsInRole(Roles.Comprador) || User.IsInRole(Roles.Administrador);
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Órdenes de compra</h1>
+    <div class="d-flex gap-2">
+        @Html.ActionLink("Rastrear orden", "Rastreo", null, new { @class = "btn btn-outline-secondary" })
+        @if (puedeEmitir)
+        {
+            @Html.ActionLink("Nueva orden", "Crear", null, new { @class = "btn btn-primary" })
+        }
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Todavía no hay órdenes de compra.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">N.º</th>
+                    <th scope="col">Licitación</th>
+                    <th scope="col">Proveedor</th>
+                    <th scope="col" class="text-end">Monto</th>
+                    <th scope="col">Entrega estimada</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var orden in Model)
+                {
+                    <tr>
+                        <th scope="row">@orden.IdOrden</th>
+                        <td>@orden.TituloLicitacion</td>
+                        <td>@orden.NombreProveedor</td>
+                        <td class="text-end">₡@orden.Monto.ToString("N2")</td>
+                        <td>@orden.FechaDeEntregaEstimada.ToString("dd/MM/yyyy")</td>
+                        <td>@Html.Partial("_EstadoOrden", orden.Estado)</td>
+                        <td>@Html.ActionLink("Ver detalle", "Detalle", new { id = orden.IdOrden }, new { @class = "btn btn-sm btn-outline-primary" })</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -37,6 +37,11 @@
                     {
                         <li class="nav-item">@Html.ActionLink("Licitaciones", "Index", "PortalProveedor", null, new { @class = "nav-link" })</li>
                     }
+                    @if (autenticado && (esAdministrador || esComprador || esProveedor))
+                    {
+                        <li class="nav-item">@Html.ActionLink("Órdenes", "Index", "Ordenes", null, new { @class = "nav-link" })</li>
+                    }
+                    <li class="nav-item">@Html.ActionLink("Rastrear orden", "Rastreo", "Ordenes", null, new { @class = "nav-link" })</li>
                     @if (esAdministrador)
                     {
                         <li class="nav-item">@Html.ActionLink("Configuraciones", "Index", "Configuraciones", null, new { @class = "nav-link" })</li>
