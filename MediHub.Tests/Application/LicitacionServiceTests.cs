@@ -31,7 +31,8 @@ namespace MediHub.Tests.Application
         {
             _proveedores.Setup(p => p.ObtenerTodos()).Returns(new[] { _drogueria, _distribuidora, _laboratorio });
             _servicio = new LicitacionService(_repositorio.Object, _proveedores.Object, new LicitacionDtoValidator(new RelojFijo(Hoy)),
-                Mapeador.Crear(), new RelojFijo(Hoy), _bitacora.Object, Notificador.Crear(_correo.Object, _bitacora.Object));
+                Mapeador.Crear(), new RelojFijo(Hoy), _bitacora.Object, Notificador.Crear(_correo.Object, _bitacora.Object),
+                Evaluador.Crear());
         }
 
         [Fact]

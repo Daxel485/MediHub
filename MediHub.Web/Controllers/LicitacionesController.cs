@@ -1,8 +1,9 @@
-using System;
+﻿using System;
 using System.Web.Mvc;
 using AutoMapper;
 using MediHub.Application.Common;
 using MediHub.Application.DTOs;
+using MediHub.Application.Evaluacion;
 using MediHub.Application.Interfaces;
 using MediHub.Web.Extensions;
 using MediHub.Web.ViewModels;
@@ -80,9 +81,7 @@ namespace MediHub.Web.Controllers
             return RedirectToAction("Ofertas", new { id });
         }
 
-        // Transiciones del ciclo de vida. El servicio delega en el estado actual de la licitación (patrón State),
-        // que rechaza las transiciones no permitidas con un mensaje para el usuario. Adjudicar (arriba) también
-        // pasa por el estado desde PortalOfertasService.
+      
         [HttpPost, ValidateAntiForgeryToken]
         public ActionResult Publicar(int id)
         {
@@ -90,15 +89,23 @@ namespace MediHub.Web.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        public ActionResult IniciarEvaluacion(int id)
+        public ActionResult IniciarEvaluacion(int id, TipoEvaluacion tipoEvaluacion = TipoEvaluacion.MenorPrecio)
         {
-            return MostrarResultado(_servicio.IniciarEvaluacion(id), id);
+            return MostrarResultado(_servicio.IniciarEvaluacion(id, tipoEvaluacion), id);
         }
 
         [HttpPost, ValidateAntiForgeryToken]
         public ActionResult Cerrar(int id)
         {
             return MostrarResultado(_servicio.Cerrar(id), id);
+
+
+
+
+
+
+
+
         }
     }
 }

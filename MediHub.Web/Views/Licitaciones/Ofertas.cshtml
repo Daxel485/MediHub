@@ -1,4 +1,5 @@
 @model MediHub.Application.DTOs.ComparacionOfertasDto
+@using System.Linq
 @{
     var licitacion = Model.Licitacion;
     ViewBag.Title = licitacion.Titulo;
@@ -23,10 +24,18 @@
     }
     @if (Model.PuedeIniciarEvaluacion)
     {
-        using (Html.BeginForm("IniciarEvaluacion", "Licitaciones", new { id = licitacion.IdLicitacion }, FormMethod.Post))
+        using (Html.BeginForm("IniciarEvaluacion", "Licitaciones", new { id = licitacion.IdLicitacion }, FormMethod.Post,
+            new { @class = "d-flex gap-2" }))
         {
             @Html.AntiForgeryToken()
-            <button type="submit" class="btn btn-warning">Pasar a evaluación</button>
+            @* Fórmula con la que se calculan los puntajes al pasar a evaluación. *@
+            <select name="tipoEvaluacion" class="form-select" aria-label="Fórmula de evaluación">
+                @foreach (MediHub.Application.Evaluacion.TipoEvaluacion tipo in Enum.GetValues(typeof(MediHub.Application.Evaluacion.TipoEvaluacion)))
+                {
+                    <option value="@((int)tipo)">@MediHub.Application.Evaluacion.TipoEvaluacionExtensions.Nombre(tipo)</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-warning text-nowrap">Pasar a evaluación y calcular puntajes</button>
         }
     }
     @if (Model.IdOfertaGanadora.HasValue)

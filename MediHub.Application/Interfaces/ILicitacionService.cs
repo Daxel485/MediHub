@@ -1,6 +1,7 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using MediHub.Application.Common;
 using MediHub.Application.DTOs;
+using MediHub.Application.Evaluacion;
 
 namespace MediHub.Application.Interfaces
 {
@@ -12,10 +13,12 @@ namespace MediHub.Application.Interfaces
         IReadOnlyList<OfertaDto> ObtenerOfertas(int idLicitacion);
         Resultado SincronizarOferta(int idOferta);
 
-        // Transiciones del ciclo de vida (Borrador → Publicada → En evaluación → Adjudicada → Cerrada).
-        // La adjudicación está en IPortalOfertasService.Adjudicar porque registra también al comprador.
+        
         Resultado Publicar(int idLicitacion);
-        Resultado IniciarEvaluacion(int idLicitacion);
+        
+        Resultado IniciarEvaluacion(int idLicitacion, TipoEvaluacion tipoEvaluacion);
         Resultado Cerrar(int idLicitacion);
+
+
     }
 }

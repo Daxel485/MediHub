@@ -75,7 +75,16 @@
     <Compile Include="Common\UsuarioActual.cs" />
     <Compile Include="DTOs\OrdenDto.cs" />
     <Compile Include="DTOs\OrdenRequests.cs" />
+    <Compile Include="Evaluaciones\EstrategiaEvaluacionBase.cs" />
+    <Compile Include="Evaluaciones\EstrategiaMenorPrecio.cs" />
+    <Compile Include="Evaluaciones\EstrategiaPrecioPlazo.cs" />
+    <Compile Include="Evaluaciones\EstrategiaTecnicoEconomica.cs" />
+    <Compile Include="Evaluaciones\IEstrategiaEvaluacion.cs" />
+    <Compile Include="Evaluaciones\LineaParaEvaluar.cs" />
+    <Compile Include="Evaluaciones\TipoEvaluacion.cs" />
+    <Compile Include="Interfaces\IEvaluacionOfertasService.cs" />
     <Compile Include="Interfaces\IOrdenService.cs" />
+    <Compile Include="Services\EvaluacionOfertasService.cs" />
     <Compile Include="Services\OrdenService.cs" />
     <Compile Include="Validators\OrdenRequestValidators.cs" />
     <Compile Include="Common\TipoConfiguracionExtensions.cs" />

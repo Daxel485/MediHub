@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using MediHub.Domain.Entities;
@@ -31,7 +31,7 @@ namespace MediHub.Infrastructure.Repositories
 
         public Licitacion ObtenerParaActualizar(int idLicitacion)
         {
-            return _contexto.Licitaciones.Include("Ofertas.Proveedor")
+            return _contexto.Licitaciones.Include("Ofertas.Proveedor").Include("Ofertas.Detalles")
                 .SingleOrDefault(l => l.IdLicitacion == idLicitacion);
         }
 

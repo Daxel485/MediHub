@@ -1,10 +1,11 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using AutoMapper;
 using FluentValidation;
 using MediHub.Application.Common;
 using MediHub.Application.DTOs;
+using MediHub.Application.Evaluacion;
 using MediHub.Application.Interfaces;
 using MediHub.Application.Notificaciones;
 using MediHub.Domain.Entities;
@@ -17,6 +18,7 @@ namespace MediHub.Application.Services
     {
         private const string TablaLicitacion = "Licitacion";
         private const string TablaOferta = "Oferta";
+        private const string TablaDetalleOferta = "DetalleOferta";
 
         private readonly ILicitacionRepository _repositorio;
         private readonly IProveedorRepository _proveedores;
@@ -24,10 +26,11 @@ namespace MediHub.Application.Services
         private readonly IMapper _mapper;
         private readonly IClock _clock;
         private readonly NotificadorLicitacion _notificador;
+        private readonly IEvaluacionOfertasService _evaluacion;
 
         public LicitacionService(ILicitacionRepository repositorio, IProveedorRepository proveedores,
             IValidator<LicitacionDto> validador, IMapper mapper, IClock clock, IBitacoraService bitacora,
-            NotificadorLicitacion notificador) : base(bitacora)
+            NotificadorLicitacion notificador, IEvaluacionOfertasService evaluacion) : base(bitacora)
         {
             _repositorio = repositorio;
             _proveedores = proveedores;
@@ -35,6 +38,7 @@ namespace MediHub.Application.Services
             _mapper = mapper;
             _clock = clock;
             _notificador = notificador;
+            _evaluacion = evaluacion;
         }
 
         public IReadOnlyList<LicitacionDto> ObtenerTodas()
@@ -88,22 +92,43 @@ namespace MediHub.Application.Services
                     _notificador.NotificarPublicacion(licitacion, _proveedores.ObtenerTodos()));
         }
 
-        public Resultado IniciarEvaluacion(int idLicitacion)
+      
+        public Resultado IniciarEvaluacion(int idLicitacion, TipoEvaluacion tipoEvaluacion)
         {
-            return CambiarEstado(idLicitacion, "pasó a evaluación",
-                licitacion => licitacion.IniciarEvaluacion(_clock.Ahora),
+            if (!Enum.IsDefined(typeof(TipoEvaluacion), tipoEvaluacion))
+                return Resultado.Fallido("Seleccione una fórmula de evaluación válida.");
+
+            ResultadoEvaluacion evaluacion = null;
+            var resultado = CambiarEstado(idLicitacion, "pasó a evaluación",
+                licitacion =>
+                {
+                    licitacion.IniciarEvaluacion(_clock.Ahora);
+                    evaluacion = _evaluacion.Evaluar(licitacion, tipoEvaluacion);
+                },
                 (licitacion, estadoAnterior) => ResumenDeEnvio.Vacio);
+
+            if (!resultado.Exito || evaluacion == null) return resultado;
+
+            Bitacora.RegistrarEvento(TablaDetalleOferta, TipoEvento.Editar,
+                "Se calcularon los puntajes de la licitación " + idLicitacion + " con la fórmula " + evaluacion.Formula + ".",
+                datosPosteriores: new
+                {
+                    IdLicitacion = idLicitacion,
+                    evaluacion.Formula,
+                    evaluacion.LineasEvaluadas,
+                    evaluacion.LineasSinPuntaje
+                });
+            return Resultado.Correcto(resultado.Mensaje + evaluacion.Describir());
         }
 
-        // La adjudicación la registra PortalOfertasService.Adjudicar, que también pasa por el estado.
+       
         public Resultado Cerrar(int idLicitacion)
         {
             return CambiarEstado(idLicitacion, "cerró",
                 licitacion => licitacion.Cerrar(_clock.Ahora),
                 (licitacion, estadoAnterior) =>
                 {
-                    // Si se cierra sin adjudicar mientras recibía o evaluaba ofertas, la licitación queda desierta
-                    // y se avisa a todos los oferentes. Cerrar un borrador o una adjudicada no genera correos.
+                   
                     var quedoDesierta = estadoAnterior == EstadoLicitacion.Publicada
                                         || estadoAnterior == EstadoLicitacion.EnEvaluacion;
                     return quedoDesierta
@@ -147,8 +172,7 @@ namespace MediHub.Application.Services
             });
         }
 
-        // Plantilla común de las transiciones: cargar, delegar al estado (patrón State), guardar,
-        // registrar en la bitácora y enviar las notificaciones que correspondan.
+      
         private Resultado CambiarEstado(int idLicitacion, string verbo, Action<Licitacion> transicion,
             Func<Licitacion, EstadoLicitacion, ResumenDeEnvio> notificar)
         {
@@ -182,6 +206,12 @@ namespace MediHub.Application.Services
                 var envio = notificar(licitacion, estadoAnterior);
                 return Resultado.Correcto("La licitación quedó en estado " + licitacion.EstadoActual.Nombre + "."
                                           + envio.Describir());
+
+
+
+
+
+
             });
         }
     }
