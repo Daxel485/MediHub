@@ -1,13 +1,14 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Autofac;
 using AutoMapper;
 using FluentValidation;
+using MediHub.Application.Evaluacion;
 using MediHub.Application.Mappings;
 using MediHub.Application.Notificaciones;
 
 namespace MediHub.Application
 {
-    // Registros de Autofac de la capa de aplicación.
+   
     public class ApplicationModule : Module
     {
         protected override void Load(ContainerBuilder builder)
@@ -24,7 +25,7 @@ namespace MediHub.Application
                 .AsImplementedInterfaces()
                 .InstancePerRequest();
 
-            // Fábricas de notificaciones (patrón Factory Method); el servicio las recibe como IEnumerable.
+            
             builder.RegisterAssemblyTypes(ensamblado)
                 .AssignableTo<CreadorDeNotificacion>()
                 .As<CreadorDeNotificacion>()
@@ -32,26 +33,34 @@ namespace MediHub.Application
             builder.RegisterType<NotificadorLicitacion>().AsSelf().InstancePerDependency();
 
             builder.RegisterAssemblyTypes(ensamblado)
+                .AssignableTo<IEstrategiaEvaluacion>()
+                .Where(t => !t.IsAbstract)
+                .As<IEstrategiaEvaluacion>()
+                .SingleInstance();
+
+            builder.RegisterAssemblyTypes(ensamblado)
                 .AsClosedTypesOf(typeof(IValidator<>))
                 .SingleInstance();
 
-            // Cada capa registra sus perfiles como Profile; aquí se combinan en una sola configuración.
+
             builder.RegisterType<ApplicationProfile>().As<Profile>().SingleInstance();
             builder.Register(c =>
+            {
+                var perfiles = c.Resolve<IEnumerable<Profile>>();
+                return new MapperConfiguration(cfg =>
                 {
-                    var perfiles = c.Resolve<IEnumerable<Profile>>();
-                    return new MapperConfiguration(cfg =>
-                    {
-                        foreach (var perfil in perfiles)
-                            cfg.AddProfile(perfil);
-                    });
-                })
+                    foreach (var perfil in perfiles)
+                        cfg.AddProfile(perfil);
+                });
+            })
                 .AsSelf()
                 .SingleInstance();
 
             builder.Register(c => c.Resolve<MapperConfiguration>().CreateMapper())
                 .As<IMapper>()
                 .SingleInstance();
+
+
         }
     }
 }
