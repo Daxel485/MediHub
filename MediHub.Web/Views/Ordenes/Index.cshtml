@@ -1,5 +1,5 @@
 @model IEnumerable<MediHub.Web.ViewModels.OrdenFilaViewModel>
-@using MediHub.Domain.Constants
+@using Roles = MediHub.Domain.Constants.Roles
 @{
     ViewBag.Title = "Órdenes de compra";
     var puedeEmitir = User.IsInRole(Roles.Comprador) || User.IsInRole(Roles.Administrador);
